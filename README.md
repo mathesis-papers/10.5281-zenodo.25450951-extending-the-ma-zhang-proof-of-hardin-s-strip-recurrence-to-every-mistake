@@ -5,13 +5,15 @@
 We extend the Ma–Zhang proof (24 November 2026, Corollary 4) of Hardin's Empirical recurrence in OEIS A229635 (revision 7, Formula) to every fixed number d ≥ 0 of mistakes by testing for cancellation in the one-mistake generating function. For six columns the minimal eventual order is 9(d+1). The same test gives exact orders for five other widths and six fixed heights. At d = 2 it recovers order 27 and the sharp starting height 31 for six columns.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25450952](https://doi.org/10.5281/zenodo.25450952)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25450951](https://doi.org/10.5281/zenodo.25450951)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [hardin-a229635-six-column-recurrence](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a229635-six-column-recurrence?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a229635-six-column-recurrence?version=1
+Haobo Ma, Wenlin Zhang (2026). Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count. Mathesis, version 1. https://doi.org/10.5281/zenodo.25450952
 
 ## Statement progress
 
