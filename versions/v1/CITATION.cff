@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-20"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin-a229635-six-column-recurrence?version=1"
+license: "CC-BY-4.0"

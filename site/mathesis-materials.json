@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25450951-extending-the-ma-zhang-proof-of-hardin-s-strip-recurrence-to-every-mistake/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25450951-extending-the-ma-zhang-proof-of-hardin-s-strip-recurrence-to-every-mistake/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25450951-extending-the-ma-zhang-proof-of-hardin-s-strip-recurrence-to-every-mistake",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25450951-extending-the-ma-zhang-proof-of-hardin-s-strip-recurrence-to-every-mistake/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "hardin-a229635-six-column-recurrence"
+}

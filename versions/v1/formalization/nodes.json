@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:hardin-a229635-six-column-recurrence:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "8966ca5362ce5b03a16fa74689bb21c4de43cfd0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean"
+      },
+      "lineage": "collected:hardin-a229635-six-column-recurrence:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a229635-six-column-recurrence",
+      "scope": "in_scope",
+      "statement": "For each $d\\ge0$ the minimal order is $(d+1)r$, with $r$ given below.\nThe reduced denominator of $A_d$ is $D^{d+1}$, where $D$ is the\nzero-cost determinant in Section~\\ref{trans} and $r=\\deg D$.\n\\[\n\\begin{array}{c|rrrrrr}\n &C_2&C_3&C_4&C_5&C_6&C_7\\\\ \\hline\n r&1&2&2&6&9&19\n\\end{array}\n\\qquad\n\\begin{array}{c|rrrrrr}\n &R_1&R_2&R_3&R_4&R_5&R_6\\\\ \\hline\n r&1&2&3&6&10&23\n\\end{array}\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count",
+      "toolchain": null,
+      "version": 1,
+      "work": "hardin-a229635-six-column-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:hardin-a229635-six-column-recurrence:1:s2",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "8966ca5362ce5b03a16fa74689bb21c4de43cfd0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean"
+      },
+      "lineage": "collected:hardin-a229635-six-column-recurrence:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a229635-six-column-recurrence",
+      "scope": "in_scope",
+      "statement": "$N_d=D^{d+1}L_d$ is a polynomial. At any $d\\ge1$ the reduced denominator\nof $L_d$ is $D^{d+1}$ if and only if $\\gcd(D,N_1)=1$. In that case the\nsame denominator formula holds at $d=0$ as well.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count",
+      "toolchain": null,
+      "version": 1,
+      "work": "hardin-a229635-six-column-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:hardin-a229635-six-column-recurrence:1:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "8966ca5362ce5b03a16fa74689bb21c4de43cfd0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean"
+      },
+      "lineage": "collected:hardin-a229635-six-column-recurrence:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a229635-six-column-recurrence",
+      "scope": "in_scope",
+      "statement": "Put $a_n=T_2(n,6)$ and $q_j=[x^j]P^3$. Hardin's recurrence\n\\cite[Formula]{hardin}, proved in \\cite[Corollary~4]{mz}, is\n\\[\n a_n=-\\sum_{j=1}^{27}q_j a_{n-j}\\qquad(n\\ge31).\n\\]\nThe residual at $n=30$ is $128$, and the order is minimal.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count",
+      "toolchain": null,
+      "version": 1,
+      "work": "hardin-a229635-six-column-recurrence"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:hardin-a229635-six-column-recurrence:1:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "8966ca5362ce5b03a16fa74689bb21c4de43cfd0",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean"
+      },
+      "lineage": "collected:hardin-a229635-six-column-recurrence:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "hardin-a229635-six-column-recurrence",
+      "scope": "in_scope",
+      "statement": "The recurrence with multiplier $D^3$ holds for every entry of the\ntable in Section~3 at all lengths $m>b$ and has residual $u$ at $b$,\nusing zero for indices below one. This recovers all the empirical\nranges in \\cite[Formula]{table}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count",
+      "toolchain": null,
+      "version": 1,
+      "work": "hardin-a229635-six-column-recurrence"
+    }
+  ]
+}

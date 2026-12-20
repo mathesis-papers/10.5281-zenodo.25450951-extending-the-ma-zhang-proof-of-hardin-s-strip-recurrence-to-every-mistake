@@ -1,0 +1,23 @@
+{
+  "id": "hardin-a229635-six-column-recurrence",
+  "revision": 1,
+  "problem_ids": [
+    "hardin229635"
+  ],
+  "topic": "Exact denominators for Hardin's defective three-colorings",
+  "title": "Extending the Ma–Zhang proof of Hardin's strip recurrence to every mistake count",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We extend the Ma–Zhang proof (24 November 2026, Corollary 4) of Hardin's Empirical recurrence in OEIS A229635 (revision 7, Formula) to every fixed number d ≥ 0 of mistakes by testing for cancellation in the one-mistake generating function. For six columns the minimal eventual order is 9(d+1). The same test gives exact orders for five other widths and six fixed heights. At d = 2 it recovers order 27 and the sharp starting height 31 for six columns.",
+  "summary": "For columns 2 through 7 and rows 1 through 6 of the strip table, the zero-cost determinant raised to d+1 is the reduced denominator at every fixed mistake count d ≥ 0.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean"
+}

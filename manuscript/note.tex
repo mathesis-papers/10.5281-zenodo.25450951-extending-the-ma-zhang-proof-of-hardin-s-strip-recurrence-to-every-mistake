@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Extending the Ma--Zhang proof of Hardin's strip recurrence to every mistake count},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Minimal recurrence orders; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Extending the Ma--Zhang proof of Hardin's\\strip recurrence to every mistake count}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the Ma--Zhang proof (24 November 2026, Corollary~4)
+of Hardin's \emph{Empirical} recurrence in OEIS A229635 (revision~7,
+Formula) to every fixed number $d\ge0$ of mistakes by testing for
+cancellation in the one-mistake generating function.
+For six columns the minimal eventual order is $9(d+1)$.
+The same test gives exact orders for five other widths and six fixed heights.
+At $d=2$ it recovers order 27 and the sharp starting height 31 for six columns.
+\end{abstract}
+
+\section{Which factors survive?}
+Hardin's table \cite{table} gives recurrences for strips with exactly two
+mistakes. The transfer determinant bounds the denominator for any fixed
+number of mistakes \cite[Theorem~3]{mz}. Can factors cancel when that
+number changes? We show that equality at any one positive count forces
+equality at all counts. This turns the two-mistake results of
+\cite[Corollaries~4 and 6]{mz} into families of minimal orders.
+
+Color an $n\times k$ rectangle with $0,1,2$, where $n,k\ge1$. Join horizontal
+neighbors and both diagonal pairs of every unit square. A mistake is an
+edge with equal colors at its ends. Write $T_d(n,k)$ for the number of
+colorings with exactly $d$ mistakes in which colors first appear in
+increasing order when read row by row from left to right. For instance,
+$T_2(1,6)=40$. Choose two of five bonds to be equal, then choose the first
+color in three ways and each change in two ways. Each such row uses at
+least two colors, so division by six gives $\binom52 3\cdot2^3/6$.
+
+In column $C_k$ of the table the length $m=n$ varies. In row $R_n$ the
+length $m=k$ varies. Write $a_d(m)$ for either sequence and
+$A_d(x)=\sum_{m\ge1}a_d(m)x^m$. Orders refer to eventual homogeneous
+linear recurrences with constant rational coefficients.
+
+\begin{theorem}\label{main}
+For each $d\ge0$ the minimal order is $(d+1)r$, with $r$ given below.
+The reduced denominator of $A_d$ is $D^{d+1}$, where $D$ is the
+zero-cost determinant in Section~\ref{trans} and $r=\deg D$.
+\[
+\begin{array}{c|rrrrrr}
+ &C_2&C_3&C_4&C_5&C_6&C_7\\ \hline
+ r&1&2&2&6&9&19
+\end{array}
+\qquad
+\begin{array}{c|rrrrrr}
+ &R_1&R_2&R_3&R_4&R_5&R_6\\ \hline
+ r&1&2&3&6&10&23
+\end{array}
+\]
+\end{theorem}
+
+In particular, the orders for six columns begin $9,18,27,36,\ldots$.
+The algebraic reason is that the numerator at each successive mistake
+count is multiplied, modulo $D$, by the same polynomial. We prove this
+first and then compute the one-mistake test without assuming any
+of the two-mistake recurrences.
+
+\newpage
+\section{A test using one mistake}\label{trans}
+Suppose $F(x,t)=U(x,t)/V(x,t)$ for polynomials over $\mathbb Q$ with
+$D(x)=V(x,0)$ and $D(0)=1$. Put $U_j=[t^j]U$, $V_j=[t^j]V$ and
+$L_d=[t^d]F$. Normalize denominators to have constant term one.
+
+\begin{lemma}\label{test}
+$N_d=D^{d+1}L_d$ is a polynomial. At any $d\ge1$ the reduced denominator
+of $L_d$ is $D^{d+1}$ if and only if $\gcd(D,N_1)=1$. In that case the
+same denominator formula holds at $d=0$ as well.
+\end{lemma}
+\begin{proof}
+Equating coefficients in $VF=U$ gives $N_0=U_0$ and
+\[
+ N_d=D^d U_d-\sum_{j=1}^d V_jD^{j-1}N_{d-j}.
+\]
+This proves polynomiality by induction. Modulo $D$ only the term with
+$j=1$ survives, so $N_d\equiv(-V_1)^d U_0\pmod D$.
+For $d\ge1$ this is coprime to $D$ exactly when both $V_1$ and $U_0$
+are coprime to $D$. The same condition suffices at zero.
+\end{proof}
+
+\paragraph{The transfer.}
+Use successive rows for $C_k$ and successive columns for $R_n$.
+For two slices $u,v$ of length $s$ put
+\[
+ b(u,v)=\sum_{i=1}^{s-1}\big([u_i=v_{i+1}]+[u_{i+1}=v_i]\big).
+\]
+Brackets denote indicators. In the first direction the initial cost is
+$h(v)=\sum_{i=1}^{s-1}[v_i=v_{i+1}]$ and the cost of appending $v$ to $u$ is
+$c(u,v)=h(v)+b(u,v)$. In the second direction $h=0$ and
+$c(u,v)=b(u,v)+\sum_{i=1}^s[u_i=v_i]$. This charges each edge once.
+
+Group slices into types under color permutations and reversal. For $u$
+of type $i$ set
+\[
+ (M(t))_{ij}=\sum_{v\text{ of type }j}t^{c(u,v)},\qquad
+ (f(t))_j=\sum_{v\text{ of type }j}t^{h(v)}.
+\]
+Applying the same symmetry to both slices preserves cost, so every
+representative gives the same row. Multiplication counts labelled arrays,
+retaining the multiplicity of every successor. With $\mathbf1$ the column
+of ones, summing over lengths gives
+\[
+ F=x f(t)(I-xM(t))^{-1}\mathbf1,\qquad V=\det(I-xM(t)).
+\]
+The adjugate gives a polynomial $U=VF$. Call a type proper if $h=0$.
+A zero-cost step ends at a proper type. With the $\ell$ proper types first, the zero-cost matrix has the form
+\[
+ M(0)=\begin{pmatrix}B&0\\ C&0\end{pmatrix},
+ \qquad D=\det(I-xB).
+\]
+Permuting colors gives exactly one canonical representative per orbit.
+Every nonconstant coloring uses at least two colors, so its stabilizer is trivial and it has six labellings. The three constant
+colorings give one representative and have $(k-1)(3n-2)$ mistakes.
+Thus $6a_d(m)=[x^m]L_d+3[(k-1)(3n-2)=d]$. For each strip in
+Theorem~\ref{main} the correction affects at most one length. Adding a
+polynomial and scaling by a nonzero rational preserve the reduced denominator.
+
+\newpage
+\section{Finite calculation and proof of Theorem~\ref{main}}
+Set $R=(I-xM(0))^{-1}$. Its upper left block is $S=(I-xB)^{-1}$,
+its lower left block is $xCS$, and the other two blocks are zero and
+the identity, respectively. The adjugate gives $\deg(DS)\le\ell-1$
+entrywise, hence $\deg(DR)\le\ell$. Write $M_j=[t^j]M(t)$ and
+$f_i=[t^i]f(t)$. Splitting at each positive-cost step gives
+\[
+ L_d=\sum_{i+j_1+\cdots+j_p=d}
+ x^{p+1}f_i R M_{j_1} R\cdots M_{j_p}R\mathbf1.
+\]
+Here $i,p\ge0$, each $j_b\ge1$, and for $p=0$ the term is $xf_dR\mathbf1$.
+Each $R$ counts a possibly empty run of zero-cost steps. Clearing the
+$p+1$ factors and using $p\le d$ gives
+\begin{equation}\label{bound}
+ \deg N_d\le\max_{0\le p\le d}
+ \big((p+1)(\ell+1)+(d-p)r\big)=(d+1)(\ell+1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The table gives $\ell$, $r$ and the monic gcd $g=\gcd(D,N_1)$.
+For comparison it also gives the degree $b$ and leading coefficient $u$
+of $D^3 A_2$, recovering the sharp ranges of \cite[pp.~4--6]{mz}.
+\begin{center}
+\begin{tabular}{crrrrr@{\qquad}crrrrr}
+\toprule
+ & $\ell$ & $r$ & $g$ & $b$ & $u$ & & $\ell$ & $r$ & $g$ & $b$ & $u$\\
+\midrule
+$C_2$&1&1&1&5&$-2$ & $R_1$&1&1&1&6&$-4$\\
+$C_3$&2&2&1&7&$-88$ & $R_2$&2&2&1&6&$-20$\\
+$C_4$&3&2&1&9&25 & $R_3$&4&3&1&12&8\\
+$C_5$&6&6&1&20&$-80$ & $R_4$&10&6&1&21&$-1280$\\
+$C_6$&10&9&1&30&128 & $R_5$&25&10&1&33&8211456\\
+$C_7$&20&19&1&60&$-20736$ & $R_6$&70&23&1&72&88260480000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are exact instructions to reproduce the entries. Enumerate the
+$3^s$ words. Relabel a word and its reverse separately by order of first
+appearance and take the lexicographically smaller result as type.
+For each representative test all words as successors to form $M_0,M_1,M_2$.
+Reverse the coefficients of the characteristic polynomial of $B$ to get
+$D=x^\ell\det(x^{-1}I-B)$. For $0\le e\le2$ iterate
+\[
+ v_{1,e}=f_e,\qquad v_{m+1,e}=\sum_{j=0}^e v_{m,e-j}M_j .
+\]
+The last-slice counts $v_{m,e}$ sum to $[x^m]L_e$. Multiply the first
+$2(\ell+1)$ terms of $L_1$ by $D^2$, truncate at that degree by
+\eqref{bound}, and apply the Euclidean algorithm with $D$. For $b,u$
+use $3(\ell+1)$ terms and the canonical correction above. At $d=2$ the
+correction occurs only for $(n,k)=(1,3)$, and $3+3r\le3(\ell+1)$.
+
+Lemma~\ref{test} now gives the claimed denominator. Any eventual
+recurrence gives a polynomial multiplier of $A_d$ with polynomial
+product, so the reduced denominator divides it. Conversely the denominator
+itself yields such a recurrence by comparing coefficients.
+\end{proof}
+
+\newpage
+\section{Hardin's six-column recurrence}
+For six columns a proper row starts with two distinct colors.
+After fixing these as $0,1$, each later color either repeats the color
+two places back or differs from both its predecessors. Reversal reverses
+this four-bit word. Four palindromes and six pairs give the ten proper
+types. The determinant in Section~\ref{trans} is
+\[
+ P=1-18x+56x^2+81x^3-280x^4-12x^5+259x^6-78x^7-24x^8+5x^9.
+\]
+\begin{corollary}\label{six}
+Put $a_n=T_2(n,6)$ and $q_j=[x^j]P^3$. Hardin's recurrence
+\cite[Formula]{hardin}, proved in \cite[Corollary~4]{mz}, is
+\[
+ a_n=-\sum_{j=1}^{27}q_j a_{n-j}\qquad(n\ge31).
+\]
+The residual at $n=30$ is $128$, and the order is minimal.
+\end{corollary}
+\begin{proof}
+Cubing $P$ gives the listed lag coefficients $-q_j$, starting with
+$54,-1140,11637$ and ending with $-2790,1800,-125$.
+Equation~\eqref{bound} bounds the degree of $P^3A_2$ by 33.
+The last six coefficients, from degrees 28 through 33, are
+$-77620,2740,128,0,0,0$. Coefficient comparison gives the range and
+residual. Theorem~\ref{main} gives the order.
+\end{proof}
+
+\begin{corollary}
+The recurrence with multiplier $D^3$ holds for every entry of the
+table in Section~3 at all lengths $m>b$ and has residual $u$ at $b$,
+using zero for indices below one. This recovers all the empirical
+ranges in \cite[Formula]{table}.
+\end{corollary}
+\begin{proof}
+Read the coefficients of $D^3A_2$. For $C_2,C_3,R_1,R_2$
+the respective determinants $1-3x,1-5x+2x^2,1-2x,1-2x-2x^2$ give the
+printed coefficients on cubing. The other nonzero cases specify orders.
+Column one has no edges, so $T_2(n,1)=0$.
+\end{proof}
+
+The links in \cite{table} have simple explanations \cite[Corollaries~5--6]{mz}.
+Swapping the two cells in every even row converts $C_2$ into the ladder
+of \href{https://oeis.org/A229600}{A229600}, preserving color orbits.
+For $k\ge4$ the first-row count is $\binom{k-1}{2}2^{k-4}$ by the
+choice of the two equal bonds as on page~1. This is
+\href{https://oeis.org/A052482}{A052482} at $k-2$. The first three
+counts are $0,0,1$.
+
+\paragraph{Verification.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635.lean}{\texttt{HardinA229635.result}}
+proves the canonical recurrence for $n\ge31$ with the
+\href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/StatisticalMechanics/Potts/CrossedStripDefectsWide/P5b/HardinA229635Residual.lean}{27 signed coefficients}.
+The exact denominators and minimal orders follow from the written argument.
+The accompanying \texttt{verify.py} computes the determinants, gcds and residuals.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{hardin} R.~H. Hardin, \href{https://oeis.org/A229635}{OEIS A229635},
+revision 7, 27 April 2021, Formula.
+\bibitem{table} R.~H. Hardin, \href{https://oeis.org/A229637}{OEIS A229637},
+revision 8, 27 April 2021, Formula and cross-references.
+\bibitem{mz} H. Ma and W. Zhang, \emph{Extensions of Shrock's and Yurishchev's
+formulas to Hardin's defective-colouring recurrences}, version 2,
+24 November 2026, pp.~3--6.
+\href{https://doi.org/10.5281/zenodo.24497440}{doi:10.5281/zenodo.24497440}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
